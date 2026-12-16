@@ -86,5 +86,65 @@ public:
         return true;
     }
 
-    // ===== PART B will be added here (next step) =====
+        // 4) Count how many stories one user has
+    int countUserStories(int userId) {
+        int count = 0;
+        for (int i = 0; i < size; i++) {
+            comparisons++;
+            if (data[i].userId == userId) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    // Show the stories of one user (shows at most 'maxShow' lines)
+    void printUserStories(int userId, int maxShow = 10) {
+        int shown = 0;
+        for (int i = 0; i < size && shown < maxShow; i++) {
+            comparisons++;
+            if (data[i].userId == userId) {
+                std::cout << "  Story " << data[i].storyId
+                          << " | time " << data[i].postTime
+                          << " | views " << data[i].views << "\n";
+                shown++;
+            }
+        }
+    }
+
+    // 5) Next story of the same user, after position 'fromIndex'. -1 if none.
+    int nextOfUser(int fromIndex) {
+        int user = data[fromIndex].userId;
+        for (int i = fromIndex + 1; i < size; i++) {
+            comparisons++;
+            if (data[i].userId == user) return i;
+        }
+        return -1;
+    }
+
+    // 6) Previous story of the same user, before position 'fromIndex'. -1 if none.
+    int previousOfUser(int fromIndex) {
+        int user = data[fromIndex].userId;
+        for (int i = fromIndex - 1; i >= 0; i--) {
+            comparisons++;
+            if (data[i].userId == user) return i;
+        }
+        return -1;
+    }
+
+    // 7) Delete all stories older than 24 hours. Returns how many were removed.
+    int deleteExpired(int currentTime) {
+        int keep = 0;                                  // where the next kept story goes
+        for (int i = 0; i < size; i++) {
+            comparisons++;
+            int age = currentTime - data[i].postTime;
+            if (age < EXPIRY_MINUTES) {                // still fresh, keep it
+                data[keep] = data[i];
+                keep++;
+            }
+        }
+        int removed = size - keep;
+        size = keep;
+        return removed;
+    }
 };

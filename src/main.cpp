@@ -2,6 +2,7 @@
 #include <chrono>
 #include "DataLoader.h"
 #include "SingleList.h"
+#include "StoryQueue.h"
 
 using namespace std;
 using namespace std::chrono;
@@ -57,6 +58,30 @@ int main() {
     t2 = steady_clock::now();
     cout << "Expired " << removed << " stories in " << ms(t1, t2) << " ms, "
          << list.getSize() << " left\n";
+
+             // ===== Queue test (SORTED dataset: stories arrive in time order) =====
+    cout << "\n===== Queue =====\n";
+    auto sortedStories = loadStories("data/stories_sorted_100000.csv", 100000);
+
+    StoryQueue queue;
+    t1 = steady_clock::now();
+    for (const Story& s : sortedStories) queue.postStory(s);
+    t2 = steady_clock::now();
+    cout << "Posted " << queue.getSize() << " stories in " << ms(t1, t2) << " ms\n";
+    cout << "Memory: " << queue.memoryBytes() / (1024.0 * 1024.0) << " MB\n";
+
+    Story oldest;
+    queue.peek(oldest);
+    cout << "Oldest story: " << oldest.storyId << " (time " << oldest.postTime << ")\n";
+    queue.dequeue(oldest);
+    cout << "After dequeue, size = " << queue.getSize() << "\n";
+
+    queue.resetComparisons();
+    t1 = steady_clock::now();
+    int expiredQ = queue.deleteExpired(4320);
+    t2 = steady_clock::now();
+    cout << "Expired " << expiredQ << " stories in " << ms(t1, t2) << " ms, "
+         << queue.getSize() << " left, comparisons " << queue.comparisons << "\n";
 
     return 0;
 }

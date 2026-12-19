@@ -27,6 +27,12 @@ Apps like Instagram show stories that disappear after 24 hours. This project com
 - **RAM:** 7,998 MB
 - **Compiler:** `g++ -O2 -std=c++17`
 - **Python Plotting Dependencies:** `pandas`, `matplotlib`
+ ### Build & Run (from repo root)
+
+```bash
+g++ -O2 -std=c++17 src/main.cpp -o storyloop
+./storyloop
+
 
 ## Running Benchmarks & Plots
 ```bash
